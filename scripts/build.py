@@ -3,12 +3,15 @@
 Writes data/recalls.csv (one row per recall event), one products file per type (one row per recalled product), yearly
 counts by type and class, and food recalls by reason per year. Food reasons are sorted by the rules in reasons.py.
 Standard library only. Run: python3 scripts/build.py
+The raw zips (100 MB) go to a temporary folder; set RAW_DIR to keep them.
 """
 import csv
 import html
 import json
+import os
 import re
 import sys
+import tempfile
 import urllib.request
 import zipfile
 from collections import Counter, defaultdict
@@ -91,10 +94,9 @@ def write(name, header, rows):
     print(f"{name}: {len(rows):,} rows")
 
 
-def main():
+def main(raw):
     print(test_reasons.run(), "reason examples sorted as expected")
     (ROOT / "data").mkdir(exist_ok=True)
-    (ROOT / "archive").mkdir(exist_ok=True)
     index = json.load(urllib.request.urlopen(urllib.request.Request(INDEX, headers=UA), timeout=120))["results"]
     events, year_products, group_products = [], Counter(), Counter()
     for key, (source_type, label, floor) in TYPES.items():
@@ -103,7 +105,7 @@ def main():
         n = 0
         for part in info["partitions"]:
             assert part["file"].startswith("https://download.open.fda.gov/"), part["file"]
-            path = ROOT / "archive" / part["file"].rsplit("/", 1)[1]
+            path = raw / part["file"].rsplit("/", 1)[1]
             fetch(part["file"], path)
             for r in records(path):
                 assert NEEDED <= r.keys(), NEEDED - r.keys()
@@ -167,4 +169,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    with tempfile.TemporaryDirectory() as tmp:
+        main(Path(os.environ.get("RAW_DIR") or tmp))

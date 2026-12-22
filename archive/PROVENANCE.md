@@ -1,6 +1,6 @@
 # Provenance
 
-Retrieved 22 December 2026 (openFDA export dated 21 December 2026, latest report 16 December 2026). The current file list is at https://api.fda.gov/download.json; the zips are not committed (`scripts/build.py` downloads them here).
+Retrieved 22 December 2026 (openFDA export dated 21 December 2026, latest report 16 December 2026). The current file list is at https://api.fda.gov/download.json; the zips are not committed: `scripts/build.py` downloads them to a temporary folder, or to `RAW_DIR` if that is set.
 
 | File | URL | sha256 |
 |---|---|---|

@@ -2,7 +2,7 @@ Undeclared allergens cause nearly four in ten US food recalls, more than listeri
 
 ## What stands out
 
-- **A missing word on the label is the top reason food is recalled, every year since 2012.** Undeclared allergens account for 38% of food recalls; listeria, salmonella and foreign material together account for 33%. Milk is named in about a third of the allergen recalls.
+- **A missing word on the label is the top reason food is recalled, every year since 2012.** Undeclared allergens account for 38% of food recalls; listeria, salmonella and foreign material together account for 33%. Milk is named in about a third of them.
 - **Medical devices are recalled almost twice as often as food**: 15,300 recalls against 8,000, with 4,800 for drugs. Food recalls are more often dangerous: 41% are in the top risk class, against 7% for devices.
 - **The most dangerous device recalls reached 135 in 2025**, the most in any year here and four times the 34 in 2017. There were 100 in 2026 up to 16 December.
 - **One recall can cover hundreds of products.** In 2015 Attix Pharmaceuticals recalled 470 repackaged drugs over possible penicillin contamination.
@@ -31,4 +31,4 @@ US Food and Drug Administration, openFDA enforcement reports for [food](https://
 
 ## Upkeep
 
-Updated monthly. The FDA adds new reports every week; a scheduled job rebuilds the files with `python3 scripts/build.py`, checks them and commits the result. The figures quoted above use reports up to 16 December 2026.
+Updated monthly. The FDA adds new reports every week; a scheduled job rebuilds, checks and commits the files. The figures quoted above use reports up to 16 December 2026.
