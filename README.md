@@ -20,14 +20,16 @@ Class I means a reasonable chance of serious harm or death, Class II temporary h
 
 - Figures on this page count recalls, not products. By products, undeclared allergens (28%) are only just ahead of listeria (26%), because listeria recalls cover more products each.
 - Years are those of the FDA report, usually one or two months after the recall began. 2012 starts on 20 June and 2026 is unfinished.
-- The FDA does not cover most meat and poultry, which the Department of Agriculture recalls.
+- The FDA does not cover most meat and poultry, whose recalls the Department of Agriculture oversees.
+- More top-risk device recalls don't prove devices became less safe; reporting and classification also change.
+- The `status` column may lag: the FDA says not to use this data to track where a recall stands.
 - A device recall can mean a repair, a software update or new instructions, not only a return.
 - We sorted food reasons from the FDA's free text with keyword rules. In a hand check of 200 recalls about 19 in 20 were right. One in nine falls in "Other or not stated".
 - Product descriptions are trimmed to 180 characters and reasons to 250. "¿" marks a character lost in the FDA's files.
 
 ## Source and licence
 
-US Food and Drug Administration, openFDA enforcement reports for [food](https://open.fda.gov/apis/food/enforcement/), [drugs](https://open.fda.gov/apis/drug/enforcement/) and [devices](https://open.fda.gov/apis/device/enforcement/), retrieved 22 December 2026. openFDA data is public domain with a [CC0 1.0 dedication](https://open.fda.gov/license/). The FDA asks that its data not be used to make decisions about medical care.
+US Food and Drug Administration, openFDA enforcement reports for [food](https://open.fda.gov/apis/food/enforcement/), [drugs](https://open.fda.gov/apis/drug/enforcement/) and [devices](https://open.fda.gov/apis/device/enforcement/), retrieved 22 December 2026. openFDA data is public domain with a [CC0 1.0 dedication](https://open.fda.gov/license/). The FDA asks that its data not be used to make decisions about medical care or to alert the public.
 
 ## Upkeep
 

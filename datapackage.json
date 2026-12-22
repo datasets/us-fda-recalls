@@ -155,7 +155,7 @@
           {
             "name": "state",
             "type": "string",
-            "description": "US state code of the firm, or Canadian province; blank for other countries."
+            "description": "US state code of the firm, or Canadian province where given; blank for other countries."
           },
           {
             "name": "country",
