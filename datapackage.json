@@ -1,0 +1,748 @@
+{
+  "name": "us-fda-recalls",
+  "title": "US Food, Drug and Medical Device Recalls",
+  "description": "Undeclared allergens such as milk, nuts and wheat cause nearly four in ten US food recalls, more than listeria, salmonella and foreign objects combined. Every food, drug and medical device recall reported by the FDA since June 2012, with firm, reason and risk class.",
+  "keywords": [
+    "food recalls",
+    "FDA recalls",
+    "drug recalls",
+    "medical device recalls",
+    "undeclared allergen recalls",
+    "listeria recall",
+    "salmonella recall",
+    "Class I recall",
+    "food recalls by year",
+    "product recall data"
+  ],
+  "licenses": [
+    {
+      "name": "CC0-1.0",
+      "title": "Creative Commons Zero 1.0 (openFDA: public domain, CC0 dedication)",
+      "path": "https://open.fda.gov/license/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Food and Drug Administration, openFDA food enforcement reports",
+      "path": "https://open.fda.gov/apis/food/enforcement/"
+    },
+    {
+      "title": "US Food and Drug Administration, openFDA drug enforcement reports",
+      "path": "https://open.fda.gov/apis/drug/enforcement/"
+    },
+    {
+      "title": "US Food and Drug Administration, openFDA device enforcement reports",
+      "path": "https://open.fda.gov/apis/device/enforcement/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "recalls": {
+          "key": "event_id",
+          "dateField": "report_date",
+          "minRows": 28000,
+          "maxKeyLoss": 0.01
+        },
+        "food-products": {
+          "key": [
+            "event_id",
+            "product_number"
+          ],
+          "dateField": "report_date",
+          "minRows": 29000,
+          "maxKeyLoss": 0.01
+        },
+        "drug-products": {
+          "key": [
+            "event_id",
+            "product_number"
+          ],
+          "dateField": "report_date",
+          "minRows": 17500,
+          "maxKeyLoss": 0.01
+        },
+        "device-products": {
+          "key": [
+            "event_id",
+            "product_number"
+          ],
+          "dateField": "report_date",
+          "minRows": 40000,
+          "maxKeyLoss": 0.01
+        },
+        "recalls-by-year": {
+          "key": [
+            "year",
+            "product_type",
+            "class"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0
+        },
+        "food-recalls-by-reason": {
+          "key": [
+            "year",
+            "reason_group"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "recalls",
+      "path": "data/recalls.csv",
+      "title": "Recalls of food, drugs and medical devices, one row per recall",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "event_id"
+        ],
+        "fields": [
+          {
+            "name": "event_id",
+            "type": "integer",
+            "description": "FDA number of the recall event. One event can cover many products."
+          },
+          {
+            "name": "product_type",
+            "type": "string",
+            "description": "Food, Drugs or Medical devices. Food includes dietary supplements."
+          },
+          {
+            "name": "report_date",
+            "type": "date",
+            "description": "Date of the weekly FDA enforcement report that listed the recall."
+          },
+          {
+            "name": "initiation_date",
+            "type": "date",
+            "description": "Date the firm started telling customers about the recall (the earliest among its products)."
+          },
+          {
+            "name": "class",
+            "type": "string",
+            "description": "FDA risk class: Class I (reasonable chance of serious harm or death), Class II (temporary or reversible harm, or a remote chance of serious harm), Class III (unlikely to cause harm), or Not yet classified. Where products differ, the most serious class."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "Ongoing, Completed or Terminated; Ongoing if any product is still being recalled."
+          },
+          {
+            "name": "fda_mandated",
+            "type": "string",
+            "description": "yes if the FDA required the recall, no if the firm started it; blank where not stated."
+          },
+          {
+            "name": "firm",
+            "type": "string",
+            "description": "Company recalling the product."
+          },
+          {
+            "name": "city",
+            "type": "string",
+            "description": "City of the firm."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "US state code of the firm, or Canadian province; blank for other countries."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country of the firm."
+          },
+          {
+            "name": "products",
+            "type": "integer",
+            "description": "Number of recalled products in the event."
+          },
+          {
+            "name": "reason_group",
+            "type": "string",
+            "description": "Food only, blank for drugs and devices. Main reason, sorted from the FDA's free text by keyword rules (scripts/reasons.py): Undeclared allergen, Listeria, Salmonella, Other germs or spoilage, Foreign material, Undeclared dye or sulfite, Lead or other chemical, Other or not stated. Where products differ, the group with most products."
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "description": "Reason for the recall in the FDA's words, trimmed to 250 characters; the most common one where products differ."
+          },
+          {
+            "name": "example_product",
+            "type": "string",
+            "description": "First product in the event, trimmed to 100 characters; the products files list them all."
+          }
+        ]
+      }
+    },
+    {
+      "name": "food-recalls-by-reason",
+      "path": "data/food-recalls-by-reason.csv",
+      "title": "Food recalls by main reason, per year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "reason_group"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the FDA enforcement report. 2012 starts on 20 June and the latest year is unfinished."
+          },
+          {
+            "name": "reason_group",
+            "type": "string",
+            "description": "Main reason, sorted from the FDA's free text by keyword rules (scripts/reasons.py): Undeclared allergen, Listeria, Salmonella, Other germs or spoilage, Foreign material, Undeclared dye or sulfite, Lead or other chemical, Other or not stated."
+          },
+          {
+            "name": "recalls",
+            "type": "integer",
+            "description": "Number of recall events with this main reason."
+          },
+          {
+            "name": "products",
+            "type": "integer",
+            "description": "Number of recalled products with this reason."
+          }
+        ]
+      }
+    },
+    {
+      "name": "recalls-by-year",
+      "path": "data/recalls-by-year.csv",
+      "title": "Recalls and recalled products by type and risk class, per year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "product_type",
+          "class"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the FDA enforcement report. 2012 starts on 20 June and the latest year is unfinished."
+          },
+          {
+            "name": "product_type",
+            "type": "string",
+            "description": "Food, Drugs or Medical devices."
+          },
+          {
+            "name": "class",
+            "type": "string",
+            "description": "FDA risk class: Class I (reasonable chance of serious harm or death), Class II (temporary or reversible harm, or a remote chance of serious harm), Class III (unlikely to cause harm), or Not yet classified."
+          },
+          {
+            "name": "recalls",
+            "type": "integer",
+            "description": "Number of recall events, each counted once under its most serious class."
+          },
+          {
+            "name": "products",
+            "type": "integer",
+            "description": "Number of recalled products, each counted under its own class."
+          }
+        ]
+      }
+    },
+    {
+      "name": "food-products",
+      "path": "data/food-products.csv",
+      "title": "Recalled food products, one row per product",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "event_id",
+          "product_number"
+        ],
+        "fields": [
+          {
+            "name": "event_id",
+            "type": "integer",
+            "description": "FDA number of the recall event; matches recalls.csv."
+          },
+          {
+            "name": "product_number",
+            "type": "integer",
+            "description": "Position of the product within its recall event, counted from 1."
+          },
+          {
+            "name": "recall_number",
+            "type": "string",
+            "description": "FDA number of the recalled product; blank where the FDA has not given one."
+          },
+          {
+            "name": "report_date",
+            "type": "date",
+            "description": "Date of the weekly FDA enforcement report that listed the recall."
+          },
+          {
+            "name": "class",
+            "type": "string",
+            "description": "FDA risk class: Class I (reasonable chance of serious harm or death), Class II (temporary or reversible harm, or a remote chance of serious harm), Class III (unlikely to cause harm), or Not yet classified."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "Ongoing, Completed (the firm has finished its actions) or Terminated (closed by the FDA)."
+          },
+          {
+            "name": "firm",
+            "type": "string",
+            "description": "Company recalling the product."
+          },
+          {
+            "name": "product",
+            "type": "string",
+            "description": "Product description, trimmed to 180 characters; a trimmed text ends in three dots."
+          },
+          {
+            "name": "reason_group",
+            "type": "string",
+            "description": "Main reason, sorted from the FDA's free text by keyword rules (scripts/reasons.py): Undeclared allergen, Listeria, Salmonella, Other germs or spoilage, Foreign material, Undeclared dye or sulfite, Lead or other chemical, Other or not stated."
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "description": "Reason for the recall in the FDA's words, trimmed to 250 characters."
+          }
+        ]
+      }
+    },
+    {
+      "name": "drug-products",
+      "path": "data/drug-products.csv",
+      "title": "Recalled drugs, one row per product",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "event_id",
+          "product_number"
+        ],
+        "fields": [
+          {
+            "name": "event_id",
+            "type": "integer",
+            "description": "FDA number of the recall event; matches recalls.csv."
+          },
+          {
+            "name": "product_number",
+            "type": "integer",
+            "description": "Position of the product within its recall event, counted from 1."
+          },
+          {
+            "name": "recall_number",
+            "type": "string",
+            "description": "FDA number of the recalled product; blank where the FDA has not given one."
+          },
+          {
+            "name": "report_date",
+            "type": "date",
+            "description": "Date of the weekly FDA enforcement report that listed the recall."
+          },
+          {
+            "name": "class",
+            "type": "string",
+            "description": "FDA risk class: Class I (reasonable chance of serious harm or death), Class II (temporary or reversible harm, or a remote chance of serious harm), Class III (unlikely to cause harm), or Not yet classified."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "Ongoing, Completed (the firm has finished its actions) or Terminated (closed by the FDA)."
+          },
+          {
+            "name": "firm",
+            "type": "string",
+            "description": "Company recalling the product."
+          },
+          {
+            "name": "product",
+            "type": "string",
+            "description": "Product description, trimmed to 180 characters; a trimmed text ends in three dots."
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "description": "Reason for the recall in the FDA's words, trimmed to 250 characters."
+          }
+        ]
+      }
+    },
+    {
+      "name": "device-products",
+      "path": "data/device-products.csv",
+      "title": "Recalled medical devices, one row per product",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "event_id",
+          "product_number"
+        ],
+        "fields": [
+          {
+            "name": "event_id",
+            "type": "integer",
+            "description": "FDA number of the recall event; matches recalls.csv."
+          },
+          {
+            "name": "product_number",
+            "type": "integer",
+            "description": "Position of the product within its recall event, counted from 1."
+          },
+          {
+            "name": "recall_number",
+            "type": "string",
+            "description": "FDA number of the recalled product; blank where the FDA has not given one."
+          },
+          {
+            "name": "report_date",
+            "type": "date",
+            "description": "Date of the weekly FDA enforcement report that listed the recall."
+          },
+          {
+            "name": "class",
+            "type": "string",
+            "description": "FDA risk class: Class I (reasonable chance of serious harm or death), Class II (temporary or reversible harm, or a remote chance of serious harm), Class III (unlikely to cause harm), or Not yet classified."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "Ongoing, Completed (the firm has finished its actions) or Terminated (closed by the FDA)."
+          },
+          {
+            "name": "firm",
+            "type": "string",
+            "description": "Company recalling the product."
+          },
+          {
+            "name": "product",
+            "type": "string",
+            "description": "Product description, trimmed to 180 characters; a trimmed text ends in three dots."
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "description": "Reason for the recall in the FDA's words, trimmed to 250 characters."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "food-recall-reasons",
+      "title": "Undeclared allergens cause nearly four in ten US food recalls",
+      "description": "Share of US food recalls by main reason since June 2012. Listeria, salmonella and foreign material together cause a third.",
+      "resources": [
+        "food-recalls-by-reason"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 300,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.recalls)",
+            "as": "n"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "n",
+                "as": "total"
+              }
+            ],
+            "groupby": [
+              "reason_group"
+            ]
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "sum",
+                "field": "total",
+                "as": "all"
+              }
+            ]
+          },
+          {
+            "calculate": "datum.total / datum.all",
+            "as": "share"
+          },
+          {
+            "calculate": "datum.reason_group == 'Undeclared allergen' ? 'a' : 'b'",
+            "as": "k"
+          },
+          {
+            "calculate": "datum.reason_group == 'Other or not stated' ? -1 : datum.total",
+            "as": "rank"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "reason_group",
+            "type": "nominal",
+            "sort": {
+              "field": "rank",
+              "op": "max",
+              "order": "descending"
+            },
+            "axis": {
+              "title": null,
+              "labelLimit": 220,
+              "labelFontSize": 13,
+              "ticks": false,
+              "domain": false
+            }
+          },
+          "x": {
+            "field": "share",
+            "type": "quantitative",
+            "axis": {
+              "title": "Share of food recalls",
+              "format": ".0%",
+              "tickCount": 5,
+              "labelFontSize": 12,
+              "titleFontSize": 12
+            },
+            "scale": {
+              "domain": [
+                0,
+                0.45
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "reason_group",
+              "title": "Main reason"
+            },
+            {
+              "field": "total",
+              "title": "Recalls",
+              "format": ",d"
+            },
+            {
+              "field": "share",
+              "title": "Share of food recalls",
+              "format": ".1%"
+            }
+          ]
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "height": {
+                "band": 0.72
+              }
+            },
+            "encoding": {
+              "color": {
+                "field": "k",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "a",
+                    "b"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "fontSize": 13,
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "share",
+                "type": "quantitative",
+                "format": ".0%"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "serious-device-recalls",
+      "title": "The most dangerous medical device recalls reached 135 in 2025, four times the 2017 low",
+      "description": "US medical device recalls per full year in the FDA's top risk class (Class I): a reasonable chance of serious harm or death.",
+      "resources": [
+        "recalls-by-year"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.recalls)",
+            "as": "n"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "filter": "datum['class'] == 'Class I' && datum.product_type == 'Medical devices' && datum.yr >= 2013 && datum.yr < datum.last"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "axis": {
+              "title": "Year of FDA report",
+              "format": "d",
+              "tickMinStep": 1,
+              "tickCount": 7,
+              "grid": false,
+              "labelFontSize": 12,
+              "titleFontSize": 12
+            },
+            "scale": {
+              "nice": false,
+              "padding": 18
+            }
+          },
+          "y": {
+            "field": "n",
+            "type": "quantitative",
+            "axis": {
+              "title": "Class I device recalls per year",
+              "tickCount": 5,
+              "labelFontSize": 12,
+              "titleFontSize": 12
+            },
+            "scale": {
+              "zero": true,
+              "nice": true
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5,
+              "color": "#111827"
+            },
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "n",
+                  "title": "Class I device recalls"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.yr == 2017 || datum.yr == 2025"
+              },
+              {
+                "calculate": "datum.yr + ': ' + datum.n",
+                "as": "lab"
+              }
+            ],
+            "layer": [
+              {
+                "mark": {
+                  "type": "point",
+                  "filled": true,
+                  "opacity": 1,
+                  "size": 60,
+                  "color": "#111827"
+                }
+              },
+              {
+                "transform": [
+                  {
+                    "filter": "datum.yr == 2017"
+                  }
+                ],
+                "mark": {
+                  "type": "text",
+                  "dy": 18,
+                  "fontSize": 13,
+                  "color": "#111827"
+                },
+                "encoding": {
+                  "text": {
+                    "field": "lab"
+                  }
+                }
+              },
+              {
+                "transform": [
+                  {
+                    "filter": "datum.yr == 2025"
+                  }
+                ],
+                "mark": {
+                  "type": "text",
+                  "align": "right",
+                  "dx": -10,
+                  "dy": -4,
+                  "fontSize": 13,
+                  "color": "#111827"
+                },
+                "encoding": {
+                  "text": {
+                    "field": "lab"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

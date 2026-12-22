@@ -1,0 +1,181 @@
+year,product_type,class,recalls,products
+2012,Food,Class I,223,1053
+2012,Food,Class II,181,801
+2012,Food,Class III,35,63
+2012,Food,Not yet classified,0,0
+2012,Drugs,Class I,15,19
+2012,Drugs,Class II,95,349
+2012,Drugs,Class III,46,66
+2012,Drugs,Not yet classified,0,0
+2012,Medical devices,Class I,42,95
+2012,Medical devices,Class II,558,1162
+2012,Medical devices,Class III,42,53
+2012,Medical devices,Not yet classified,0,0
+2013,Food,Class I,228,1029
+2013,Food,Class II,260,959
+2013,Food,Class III,60,123
+2013,Food,Not yet classified,0,0
+2013,Drugs,Class I,48,71
+2013,Drugs,Class II,194,1147
+2013,Drugs,Class III,99,159
+2013,Drugs,Not yet classified,0,0
+2013,Medical devices,Class I,72,177
+2013,Medical devices,Class II,1065,1944
+2013,Medical devices,Class III,67,128
+2013,Medical devices,Not yet classified,0,0
+2014,Food,Class I,247,738
+2014,Food,Class II,268,1431
+2014,Food,Class III,52,90
+2014,Food,Not yet classified,0,0
+2014,Drugs,Class I,75,152
+2014,Drugs,Class II,214,1258
+2014,Drugs,Class III,95,152
+2014,Drugs,Not yet classified,0,0
+2014,Medical devices,Class I,63,558
+2014,Medical devices,Class II,1155,2441
+2014,Medical devices,Class III,52,60
+2014,Medical devices,Not yet classified,0,0
+2015,Food,Class I,303,1675
+2015,Food,Class II,246,1091
+2015,Food,Class III,34,68
+2015,Food,Not yet classified,0,0
+2015,Drugs,Class I,35,105
+2015,Drugs,Class II,143,1780
+2015,Drugs,Class III,81,135
+2015,Drugs,Not yet classified,0,0
+2015,Medical devices,Class I,47,77
+2015,Medical devices,Class II,1050,2300
+2015,Medical devices,Class III,50,118
+2015,Medical devices,Not yet classified,0,0
+2016,Food,Class I,380,1337
+2016,Food,Class II,343,1362
+2016,Food,Class III,59,312
+2016,Food,Not yet classified,0,0
+2016,Drugs,Class I,53,130
+2016,Drugs,Class II,137,963
+2016,Drugs,Class III,117,161
+2016,Drugs,Not yet classified,0,0
+2016,Medical devices,Class I,46,116
+2016,Medical devices,Class II,1121,3050
+2016,Medical devices,Class III,53,80
+2016,Medical devices,Not yet classified,0,0
+2017,Food,Class I,315,1151
+2017,Food,Class II,348,1846
+2017,Food,Class III,36,206
+2017,Food,Not yet classified,0,0
+2017,Drugs,Class I,39,66
+2017,Drugs,Class II,185,827
+2017,Drugs,Class III,116,180
+2017,Drugs,Not yet classified,0,0
+2017,Medical devices,Class I,34,51
+2017,Medical devices,Class II,845,2510
+2017,Medical devices,Class III,37,54
+2017,Medical devices,Not yet classified,0,0
+2018,Food,Class I,194,618
+2018,Food,Class II,326,1196
+2018,Food,Class III,58,144
+2018,Food,Not yet classified,0,0
+2018,Drugs,Class I,48,107
+2018,Drugs,Class II,232,1166
+2018,Drugs,Class III,112,153
+2018,Drugs,Not yet classified,0,0
+2018,Medical devices,Class I,39,136
+2018,Medical devices,Class II,1193,3529
+2018,Medical devices,Class III,57,92
+2018,Medical devices,Not yet classified,0,0
+2019,Food,Class I,175,646
+2019,Food,Class II,285,1148
+2019,Food,Class III,42,69
+2019,Food,Not yet classified,0,0
+2019,Drugs,Class I,34,511
+2019,Drugs,Class II,239,1497
+2019,Drugs,Class III,77,144
+2019,Drugs,Not yet classified,0,0
+2019,Medical devices,Class I,56,369
+2019,Medical devices,Class II,804,2343
+2019,Medical devices,Class III,53,89
+2019,Medical devices,Not yet classified,0,0
+2020,Food,Class I,153,534
+2020,Food,Class II,234,670
+2020,Food,Class III,33,82
+2020,Food,Not yet classified,0,0
+2020,Drugs,Class I,48,109
+2020,Drugs,Class II,226,824
+2020,Drugs,Class III,76,102
+2020,Drugs,Not yet classified,0,0
+2020,Medical devices,Class I,43,182
+2020,Medical devices,Class II,1001,2804
+2020,Medical devices,Class III,44,69
+2020,Medical devices,Not yet classified,0,0
+2021,Food,Class I,156,408
+2021,Food,Class II,253,718
+2021,Food,Class III,39,55
+2021,Food,Not yet classified,0,0
+2021,Drugs,Class I,54,135
+2021,Drugs,Class II,172,779
+2021,Drugs,Class III,65,102
+2021,Drugs,Not yet classified,0,0
+2021,Medical devices,Class I,74,179
+2021,Medical devices,Class II,799,2098
+2021,Medical devices,Class III,19,26
+2021,Medical devices,Not yet classified,0,0
+2022,Food,Class I,170,917
+2022,Food,Class II,241,676
+2022,Food,Class III,27,59
+2022,Food,Not yet classified,0,0
+2022,Drugs,Class I,62,88
+2022,Drugs,Class II,211,1167
+2022,Drugs,Class III,58,94
+2022,Drugs,Not yet classified,0,0
+2022,Medical devices,Class I,66,168
+2022,Medical devices,Class II,777,1947
+2022,Medical devices,Class III,45,77
+2022,Medical devices,Not yet classified,0,0
+2023,Food,Class I,162,1224
+2023,Food,Class II,260,748
+2023,Food,Class III,58,183
+2023,Food,Not yet classified,0,0
+2023,Drugs,Class I,39,67
+2023,Drugs,Class II,178,1096
+2023,Drugs,Class III,74,89
+2023,Drugs,Not yet classified,0,0
+2023,Medical devices,Class I,80,495
+2023,Medical devices,Class II,736,1959
+2023,Medical devices,Class III,19,23
+2023,Medical devices,Not yet classified,0,0
+2024,Food,Class I,169,496
+2024,Food,Class II,254,817
+2024,Food,Class III,38,96
+2024,Food,Not yet classified,0,0
+2024,Drugs,Class I,46,106
+2024,Drugs,Class II,217,483
+2024,Drugs,Class III,48,68
+2024,Drugs,Not yet classified,0,0
+2024,Medical devices,Class I,114,392
+2024,Medical devices,Class II,899,2970
+2024,Medical devices,Class III,21,31
+2024,Medical devices,Not yet classified,0,1
+2025,Food,Class I,233,773
+2025,Food,Class II,298,749
+2025,Food,Class III,44,95
+2025,Food,Not yet classified,0,0
+2025,Drugs,Class I,29,49
+2025,Drugs,Class II,262,655
+2025,Drugs,Class III,36,61
+2025,Drugs,Not yet classified,0,0
+2025,Medical devices,Class I,135,380
+2025,Medical devices,Class II,820,2433
+2025,Medical devices,Class III,17,95
+2025,Medical devices,Not yet classified,0,0
+2026,Food,Class I,196,458
+2026,Food,Class II,261,645
+2026,Food,Class III,36,157
+2026,Food,Not yet classified,1,1
+2026,Drugs,Class I,44,51
+2026,Drugs,Class II,259,752
+2026,Drugs,Class III,49,60
+2026,Drugs,Not yet classified,2,2
+2026,Medical devices,Class I,100,346
+2026,Medical devices,Class II,885,2567
+2026,Medical devices,Class III,15,47
+2026,Medical devices,Not yet classified,0,0
